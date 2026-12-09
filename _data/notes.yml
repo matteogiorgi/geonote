@@ -1,0 +1,146 @@
+# Indice delle note, letto da index.md per costruire la home della Geopage
+# con le stesse schede di geoteo.net: un gruppo per sezione, una scheda per
+# nota, nell'ordine in cui compaiono qui.
+#
+# Per ogni gruppo:
+#   id     ancora della sezione (geoteo.net/geonote/#<id>)
+#   title  titolo della sezione
+#   notes  le sue note
+#
+# Per ogni nota:
+#   path         percorso del file .md; se il file non esiste ancora la
+#                scheda compare senza link
+#   title        titolo della scheda (Markdown inline)
+#   description  descrizione della scheda (Markdown inline, anche $...$)
+#   wip          true per le note ancora in lavorazione: badge "WIP"
+
+- id: teoria-linguaggi
+  title: Teoria dei linguaggi
+  notes:
+    - path: teoria_linguaggi/teoria_tipi.md
+      title: Sistemi di tipi
+      description: statico/dinamico, forte/debole, inferenza, null/option, ADT, polimorfismo
+    - path: teoria_linguaggi/fondamenti_go_oop.md
+      title: I tipi _Go_ e OOP
+      description: predicati, contratti, struct type, interfacce, ereditarietà, multiple dispatch
+    - path: teoria_linguaggi/fondamenti_guile_oop.md
+      title: I tipi _Guile_ e GOOPS
+      description: predicati, contratti, record type, classi, ereditarietà, multiple dispatch
+    - path: teoria_linguaggi/fondamenti_r_oop.md
+      title: I tipi _R_ e S3/S4/R6
+      description: predicati, contratti, coercizioni, S3, S4, multiple dispatch, R6
+    - path: teoria_linguaggi/teoria_chiusure.md
+      title: Closure
+      description: definizione, upward funarg problem, rappresentazione a runtime e confronti
+    - path: teoria_linguaggi/teoria_regex.md
+      title: Regex
+      description: sintassi, matching, flavor (POSIX/PCRE/RE2/ECMAScript), ReDoS, con esempi
+
+- id: teoria-computazione
+  title: Teoria della computazione
+  notes:
+    - path: teoria_computazione/teoria_complessita.md
+      title: Classi di complessità
+      description: notazione, MdT, P, NP, co-NP, NP-completezza, PSPACE, EXPTIME
+    - path: teoria_computazione/teoria_costo.md
+      title: Costo algoritmico
+      description: caso pessimo, ottimo, medio e ammortizzato con tecniche di calcolo
+    - path: teoria_computazione/teoria_riduzioni.md
+      title: Riduzioni
+      description: many-one, Turing, da SAT a Vertex Cover, teorema di Cook-Levin
+    - path: teoria_computazione/teoria_autoriferimento.md
+      title: Auto-riferimento
+      description: teorema di ricorsione, quine, teorema di Rice, Gödel machine, costo di NAS
+    - path: teoria_computazione/teoria_ottimizzazione.md
+      title: Ottimizzazione e decidibilità
+      description: PL, PLI, ottimizzazione polinomiale e decimo problema di Hilbert
+
+- id: matematica-statistica
+  title: Matematica e statistica
+  notes:
+    - path: matematica_statistica/teoria_misura.md
+      title: Teoria della misura
+      description: 'insieme di Cantor, $\sigma$-algebre, misura e insieme di Vitali, integrale di Lebesgue'
+    - path: matematica_statistica/teoria_lagrange.md
+      title: Ottimizzazione vincolata e dualità
+      description: moltiplicatori di Lagrange, KKT, dualità, metodi numerici, PL e PLI
+    # Da scrivere:
+    # - path: matematica_statistica/teoria_metodi.md
+    #   title: Metodi stocastici
+    #   description: spazi di probabilità, variabili aleatorie, distribuzioni
+    #   wip: true
+    # - path: matematica_statistica/teoria_processi.md
+    #   title: Processi stocastici
+    #   description: catene di Markov, ergodicità, distribuzione stazionaria, processi di Poisson
+    #   wip: true
+    # - path: matematica_statistica/teoria_inferenza.md
+    #   title: Inferenza statistica
+    #   description: stima puntuale e per intervalli, test d'ipotesi
+    #   wip: true
+
+- id: strumenti-curiosita
+  title: Strumenti e curiosità
+  notes:
+    - path: strumenti_curiosita/tema_geoteo.md
+      title: Geoteo _CSS_
+      description: come ereditare stile, *MathJax* e *Mermaid* da `geoteo.net`
+    - path: strumenti_curiosita/azioni_github.md
+      title: GitHub Actions
+      description: workflow YAML, eventi, DAG di job, matrix, cache e permessi/OIDC
+    - path: strumenti_curiosita/brain_dominio.md
+      title: Brain per dominio
+      description: motore, profili e adapter, con `second-brain` come esempio
+
+- id: fondamenti
+  title: Fondamenti
+  notes:
+    - path: fondamenti/fondamenti_go.md
+      title: Fondamenti _Go_
+      description: sintassi base (variabili e tipi, strutture di controllo, funzioni, concorrenza)
+    - path: fondamenti/fondamenti_guile.md
+      title: Fondamenti _Guile_
+      description: sintassi base (S-espressioni, tipi di dato, funzioni, ricorsione e scripting)
+    - path: fondamenti/fondamenti_r.md
+      title: Fondamenti _R_
+      description: elementi per il calcolo statistico (tipi di dato, vettori, matrici, strutture dati)
+    - path: fondamenti/fondamenti_octave.md
+      title: _Octave_ in pratica
+      description: modello a matrici, vettorizzazione, funzioni e chiusure, `classdef`, test integrati
+    - path: fondamenti/fondamenti_julia.md
+      title: _Julia_ in pratica
+      description: specializzazione per tipi, multiple dispatch, struct e traits, prestazioni, VaR e CVaR
+
+- id: programmazione-dinamica
+  title: Programmazione dinamica
+  notes:
+    - path: programmazione_dinamica/problema_fibonacci.md
+      title: Risolvere Fibonacci
+      description: ricorsione diretta, PD *top-down* (memoization) e *bottom-up*
+    - path: programmazione_dinamica/problema_bst.md
+      title: Numero di BST
+      description: ricorsione, PD, forma chiusa e numeri di Catalan
+    - path: programmazione_dinamica/problema_regex_matching.md
+      title: Matching di regex
+      description: implementazione di `.` e `*` con ricorsione diretta e PD
+    - path: programmazione_dinamica/problema_partizione_uguale.md
+      title: Partizione insieme
+      description: ricorsione diretta e PD, ottimizzazione spazio e tempo
+    - path: programmazione_dinamica/problema_scomposizione_stringhe.md
+      title: Scomposizione di stringhe
+      description: ricorsione diretta, PD top-down e bottom-up (BFS)
+
+- id: problemi-famosi
+  title: Problemi famosi
+  notes:
+    - path: problemi_famosi/problema_knapsack.md
+      title: Knapsack problem
+      description: ottimizzazione con vincolo di capacità, PD 0/1 e frazionario
+      wip: true
+    - path: problemi_famosi/problema_konigsberg.md
+      title: Ponti di Königsberg
+      description: teoria dei grafi, cammini e circuiti euleriani
+      wip: true
+    - path: problemi_famosi/problema_tsp.md
+      title: Travelling salesman
+      description: NP-hardness, ricerca esaustiva, PD con bitmask (Held-Karp), euristiche
+      wip: true

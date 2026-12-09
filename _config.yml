@@ -1,4 +1,8 @@
 remote_theme: matteogiorgi/matteogiorgi.github.io
+
+# La home della Geopage è index.md: il README serve solo su GitHub.
+exclude:
+  - README.md
 plugins:
   - jekyll-seo-tag
 
