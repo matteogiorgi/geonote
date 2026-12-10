@@ -1,29 +1,29 @@
 # Geonote
 
-Una collezione di [Appunti](#teoria-linguaggi) e [Problemi](#programmazione-dinamica)
+A collection of [Notes](#language-theory) and [Problems](#dynamic-programming)
 {: .colophon}
 
-Raccolta work in progress di note teoriche pensate come riferimento rapido e materiale di ripasso. Gli appunti spaziano dai fondamenti dei linguaggi di programmazione (sistemi di tipi, OOP, closure) alla teoria della computazione (riduzioni, classi di complessità, costo algoritmico) e qualche richiamo di matematica e statistica.
+A work-in-progress collection of theory notes meant as a quick reference and review material. The notes range from the foundations of programming languages (type systems, OOP, closures) to the theory of computation (reductions, complexity classes, algorithmic cost), plus a few refreshers on mathematics and statistics.
 
-Chiude la raccolta una sezione di problemi tipici da colloquio tecnico e competizioni, risolti con più approcci (ricorsione diretta, programmazione dinamica, forme chiuse).
+The collection ends with a section of classic problems from technical interviews and programming competitions, each solved with several approaches (plain recursion, dynamic programming, closed forms).
 
 {% comment %}
-Le schede vengono da _data/notes.yml, con le stesse classi di geoteo.net
-(il suo style.css è già caricato dal layout). Sono div e non ul/li: sulle
-Geopage il CSS condiviso rimette i pallini agli elenchi (.markdown-body ul).
+The cards come from _data/notes.yml and use the same classes as geoteo.net
+(its style.css is already loaded by the layout). They are divs, not ul/li:
+on Geopages the shared CSS puts the bullets back on lists (.markdown-body ul).
 {% endcomment %}
 <style>
-  /* Titolo e sottotitolo come su geoteo.net: sulle Geopage l'h1 ha un
-     margine ampio (.markdown-body h1) che staccherebbe il sottotitolo. */
+  /* Title and subtitle as on geoteo.net: on Geopages the h1 has a wide
+     margin (.markdown-body h1) that would push the subtitle away. */
   .markdown-body h1 { margin-bottom: .2rem; }
-  /* Le schede delle note non hanno la riga del linguaggio sotto la descrizione. */
+  /* Note cards have no language line under the description. */
   .repo-card .repo-desc { margin: 0; }
-  /* Titoli delle sezioni e delle schede come su geoteo.net: monospazio
-     semplice, senza lo sfondo del codice inline delle Geopage. */
+  /* Section and card titles as on geoteo.net: plain monospace, without
+     the inline-code background of Geopages. */
   .repo-group code,
   .repo-head code { background: none; padding: 0; border-radius: 0; font-size: .9rem; }
-  /* Niente icona di anchor-js accanto ai titoli delle sezioni, come su
-     geoteo.net: l'ancora (#<id>) resta e funziona. */
+  /* No anchor-js icon next to section titles, as on geoteo.net: the
+     anchor (#<id>) is still there and works. */
   .repo-group .anchorjs-link { display: none; }
 </style>
 

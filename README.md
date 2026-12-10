@@ -1,16 +1,16 @@
-# Geonote — Appunti e problemi
+# Geonote — Notes and problems
 
-Raccolta work in progress di note teoriche pensate come riferimento rapido e materiale di ripasso. Gli appunti spaziano dai fondamenti dei linguaggi di programmazione (sistemi di tipi, OOP, closure) alla teoria della computazione (riduzioni, classi di complessità, costo algoritmico) e qualche richiamo di matematica e statistica.
+A work-in-progress collection of theory notes meant as a quick reference and review material. The notes range from the foundations of programming languages (type systems, OOP, closures) to the theory of computation (reductions, complexity classes, algorithmic cost), plus a few refreshers on mathematics and statistics.
 
-Chiude la raccolta una sezione di problemi tipici da colloquio tecnico e competizioni, risolti con più approcci (ricorsione diretta, programmazione dinamica, forme chiuse).
+The collection ends with a section of classic problems from technical interviews and programming competitions, each solved with several approaches (plain recursion, dynamic programming, closed forms).
 
-L'indice completo delle note è sulla Geopage: **[geoteo.net/geonote](https://geoteo.net/geonote/)**.
-
-
+The full index of the notes is on the Geopage: **[geoteo.net/geonote](https://geoteo.net/geonote/)**.
 
 
-## Struttura
 
-- [`index.md`](index.md) — home della Geopage: introduzione e schede delle note, generate da `_data/notes.yml`.
-- [`_data/notes.yml`](_data/notes.yml) — indice delle note, diviso in sezioni: per aggiungere una nota basta aggiungerne qui percorso, titolo e descrizione.
-- Una cartella per sezione con le note in Markdown; [`img/`](img/) con le figure e [`scripts/`](scripts/) con gli script *R* che le generano.
+
+## Structure
+
+- [`index.md`](index.md) — home of the Geopage: introduction and note cards, generated from `_data/notes.yml`.
+- [`_data/notes.yml`](_data/notes.yml) — index of the notes, split into sections: to add a note, just add its path, title and description here.
+- One folder per section with the notes in Markdown; [`img/`](img/) with the figures and [`scripts/`](scripts/) with the *R* scripts that generate them.
