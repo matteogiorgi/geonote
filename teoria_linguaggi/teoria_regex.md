@@ -1,8 +1,8 @@
 # Espressioni regolari
 
-Una **espressione regolare** è un modo compatto per descrivere un *pattern* (uno schema) che vogliamo cercare all'interno di un testo. Invece di dire a parole "una sequenza di cifre, seguita da uno slash, seguita da altre due cifre…", lo scriviamo in modo formale e la macchina lo cerca per noi.
+Una espressione regolare è un modo compatto per descrivere un *pattern* (uno schema) che vogliamo cercare all'interno di un testo. Invece di dire a parole "una sequenza di cifre, seguita da uno slash, seguita da altre due cifre…", lo scriviamo in modo formale e la macchina lo cerca per noi.
 
-Questa nota separa i **concetti** (validi ovunque) dalla **resa** in ciascun linguaggio, perché le regex sembrano uguali dappertutto ma cambiano il motore e il dialetto (*flavor*) della sintassi. Nove linguaggi ricorrono come illustrazioni: **C** e **Bash** per il mondo POSIX, **Java** e **JavaScript** per PCRE/ECMAScript, **Go** per RE2, **R** (vedi [fondamenti_r](../fondamenti/fondamenti_r.md)) come ambiente con due flavor coesistenti, **Guile** (vedi [fondamenti_guile](../fondamenti/fondamenti_guile.md)) con l'approccio SRFI-115 a s-espressioni, e **OCaml**/**Haskell** come approfondimenti idiomatici.
+Questa nota separa i concetti (validi ovunque) dalla resa in ciascun linguaggio, perché le regex sembrano uguali dappertutto ma cambiano il motore e il dialetto (flavor) della sintassi. Nove linguaggi ricorrono come illustrazioni: *C* e *Bash* per il mondo POSIX, *Java* e *JavaScript* per PCRE/ECMAScript, *Go* per RE2, *R* (vedi [fondamenti_r](../fondamenti/fondamenti_r.md)) come ambiente con due flavor coesistenti, *Guile* (vedi [fondamenti_guile](../fondamenti/fondamenti_guile.md)) con l'approccio SRFI-115 a s-espressioni, e *OCaml*/*Haskell* come approfondimenti idiomatici.
 
 
 
@@ -24,7 +24,7 @@ Esempio mentale: il pattern `[0-9]{2}/[0-9]{2}/[0-9]{4}` significa "due cifre, u
 
 ## 2. Un po' di teoria (leggera)
 
-Non serve una laurea in informatica teorica, ma due idee chiariscono *perché* le regex si comportano come si comportano — e soprattutto cosa non possono fare.
+Non serve una laurea in informatica teorica, ma due idee chiariscono perché le regex si comportano come si comportano — e soprattutto cosa non possono fare.
 
 
 ### 2.1 Cosa descrive una regex
@@ -110,7 +110,7 @@ Dicono quante volte ripetere l'elemento che li precede:
 | `{n,}` | almeno `n` volte | `\d{2,}` $\to$ 2 o più cifre |
 | `{n,m}` | da `n` a `m` volte | `\d{2,4}` $\to$ da 2 a 4 cifre |
 
-**Greedy, lazy, possessive** — questa distinzione crea molti bug. Di default i quantificatori sono golosi (**greedy**): prendono il più possibile. Il quantificatore **lazy** (`.*?`) prende il minimo possibile; il **possessive** (`.*+`) prende il massimo e non molla mai (utile per le prestazioni, vedi [§4.5](#45-catastrophic-backtracking-e-redos)). Esempio su `<a><b>`:
+**Greedy, lazy, possessive** — questa distinzione crea molti bug. Di default i quantificatori sono golosi (greedy): prendono il più possibile. Il quantificatore lazy (`.*?`) prende il minimo possibile; il possessive (`.*+`) prende il massimo e non molla mai (utile per le prestazioni, vedi [§4.5](#45-catastrophic-backtracking-e-redos)). Esempio su `<a><b>`:
 
 | Pattern | Cosa trova | Perché |
 |---|---|---|
@@ -226,7 +226,7 @@ $$
 \text{automa (Thompson/RE2): } O(n \cdot m)
 $$
 
-dove $n$ è la lunghezza del testo e $m$ quella del pattern. Con $n$ nell'ordine delle decine, $2^n$ diventa già impraticabile: il programma si "pianta". Quando un input dell'utente può scatenare questo comportamento si parla di **ReDoS** (Regular expression Denial of Service), una vulnerabilità di sicurezza reale.
+dove $n$ è la lunghezza del testo e $m$ quella del pattern. Con $n$ nell'ordine delle decine, $2^n$ diventa già impraticabile: il programma si "pianta". Quando un input dell'utente può scatenare questo comportamento si parla di *ReDoS* (Regular expression Denial of Service), una vulnerabilità di sicurezza reale.
 
 Come difendersi: evita quantificatori annidati (`(x+)+`, `(x*)*`) e alternanze ambigue; àncora bene il pattern (`^…$`) per far fallire prima; usa quantificatori possessive o gruppi atomici `(?>...)` per impedire il backtracking; oppure usa un motore a tempo garantito lineare come RE2 (Go), che rinuncia a backreference e lookaround proprio per poter garantire $O(n)$.
 
